@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>丰收之日 - 奇幻花园模拟游戏</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a7c59;
+            --secondary-color: #8fbc8f;
+            --accent-color: #d4af37;
+            --dark-color: #3d5a3d;
+            --light-color: #f5f5dc;
+            --danger-color: #c94c4c;
+            --success-color: #5cb85c;
+            --wood-color: #8b4513;
+            --soil-color: #a0522d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #e0f7e0, #c8e6c9);
+            color: #2e4a2e;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-style: italic;
+            opacity: 0.9;
+        }
+        
+        .designer {
+            margin-top: 10px;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+        
+        .theme-badge {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #5a3d1e;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        nav {
+            background: linear-gradient(to bottom, var(--dark-color), #2d4a2d);
+            display: flex;
+            justify-content: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav a {
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(139, 195, 74, 0.3);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Georgia', serif;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+        }
+        
+        .game-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .season {
+            margin-bottom: 1.5rem;
+            padding: 15px;
+            background: rgba(143, 188, 143, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .season h3 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .season h3 i {
+            margin-right: 8px;
+            color: var(--accent-color);
+        }
+        
+        .crops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .crop-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1rem;
+            background: linear-gradient(to bottom right, #f9f9f9, #e8f5e8);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .crop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .crop-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .crop-card h4 i {
+            margin-right: 8px;
+        }
+        
+        /* 游戏模拟器布局 */
+        .game-simulator {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+        
+        .regions-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .region {
+            border: 3px solid var(--wood-color);
+            border-radius: 10px;
+            padding: 10px;
+            background: linear-gradient(to bottom, #f5f5dc, #e8f5e8);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .region h3 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+            font-weight: bold;
+        }
+        
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+        }
+        
+        .plot {
+            aspect-ratio: 1;
+            border: 2px solid var(--soil-color);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to bottom, #e8f5e8, #d4e8d4);
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.7rem;
+            text-align: center;
+            padding: 2px;
+            font-weight: bold;
+        }
+        
+        .plot:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .plot.occupied {
+            background: linear-gradient(to bottom, var(--secondary-color), #7cb57c);
+            color: white;
+        }
+        
+        .plot.destroyed {
+            background: linear-gradient(to bottom, #cccccc, #aaaaaa);
+            text-decoration: line-through;
+        }
+        
+        .plot.fertilized::after {
+            content: "F";
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            font-size: 0.6rem;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        /* 右侧控制面板 */
+        .control-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .season-indicator {
+            display: flex;
+            justify-content: space-between;
+            background: linear-gradient(to right, rgba(143, 188, 143, 0.2), rgba(77, 139, 49, 0.2));
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 195, 74, 0.3);
+        }
+        
+        .season-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+        
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(to bottom right, #f0f8f0, #e0f0e0);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(139, 195, 74, 0.3);
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .crop-shop {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.8rem;
+        }
+        
+        .crop-option {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(to bottom, #f9f9f9, #f0f0f0);
+            font-weight: bold;
+        }
+        
+        .crop-option:hover {
+            background: linear-gradient(to bottom, #e8f5e8, #d4e8d4);
+            transform: translateY(-2px);
+        }
+        
+        .crop-option.selected {
+            background: linear-gradient(to bottom, var(--secondary-color), #7cb57c);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .game-controls {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        
+        button {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(to bottom, var(--primary-color), var(--dark-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        button i {
+            margin-right: 8px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        button:disabled {
+            background: linear-gradient(to bottom, #cccccc, #aaaaaa);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .events-log {
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            padding: 1rem;
+            background: linear-gradient(to bottom, #f9f9f9, #f0f0f0);
+            border-radius: 10px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .event-entry {
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        footer {
+            background: linear-gradient(to right, var(--dark-color), #2d4a2d);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .regions-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .game-simulator {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .game-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .regions-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .crop-shop, .game-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-seedling"></i> 丰收之日</h1>
+        <p class="subtitle">奇幻花园培育模拟游戏</p>
+        <p class="designer">设计师: Garlickatsu</p>
+        <div class="theme-badge">今年的主题: 成长</div>
+    </header>
+    
+    <nav>
+        <a href="#intro"><i class="fas fa-book"></i> 游戏简介</a>
+        <a href="#rules"><i class="fas fa-scroll"></i> 游戏规则</a>
+        <a href="#simulator"><i class="fas fa-gamepad"></i> 游戏模拟</a>
+    </nav>
+    
+    <div class="container">
+        <section id="intro">
+            <h2><i class="fas fa-info-circle"></i> 游戏背景故事及简介</h2>
+            <div class="game-info">
+                <div>
+                    <p>《丰收之日》是一款单人叙事角色扮演游戏，主题是培育一座奇幻花园。你要从零开始耕种、售卖作物，赶在下一个暮秋来临前完成目标。</p>
+                    <p>注意:每周结束时可能随机触发特定事件，让局势变得不可预测!你能撑过一整年的四季循环吗?</p>
+                    <div class="season">
+                        <h3><i class="fas fa-bullseye"></i> 游戏目标</h3>
+                        <p>在月落季第4周结束时，至少拥有<strong>100金币</strong>。若条件允许，在完成一整个四季循环时，达成<strong>200金币</strong>的目标。</p>
+                    </div>
+                </div>
+                <div>
+                    <h3><i class="fas fa-star"></i> 游戏特色</h3>
+                    <ul>
+                        <li>独特的四季循环系统</li>
+                        <li>多种奇幻作物，各有特性</li>
+                        <li>随机事件系统，增加游戏变数</li>
+                        <li>策略性地块管理和肥料使用</li>
+                        <li>新增肥料机制：骰子点数转化为肥料</li>
+                        <li>新增作物：龟背竹叶、尖叫捕虫草、氮菇、甘露</li>
+                    </ul>
+                    <div class="season">
+                        <h3><i class="fas fa-exclamation-triangle"></i> 新增肥料机制</h3>
+                        <p>若你无法/不想种植作物，每枚骰子的点数会转化为肥料。将单个骰子的点数放入任意空地块中。肥料的数值不能低于1。每周每块区域仅能放置1份肥料。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="rules">
+            <h2><i class="fas fa-scroll"></i> 游戏规则说明</h2>
+            <div class="game-info">
+                <div>
+                    <h3><i class="fas fa-dice"></i> 基本规则</h3>
+                    <p>游戏在9个3×3的区域上进行，每个区域有9个地块，总共81个地块，玩家需要在这些地块上种植作物。</p>
+                    <p>游戏分为四个季节：暮秋、暮春、暮夏、月落季，每个季节持续数周。</p>
+                    <p>每周结束后，投掷4枚骰子，若骰子能组成数对，且与某区域下方显示的数对匹配，对应季节的新事件就会在该区域触发。</p>
+                    
+                    <h3><i class="fas fa-calendar-alt"></i> 季节与作物</h3>
+                    <div class="season">
+                        <h4><i class="fas fa-leaf"></i> 暮秋 (第1-4周)</h4>
+                        <p>适合种植血蔷薇、龟背竹叶等耐寒作物。</p>
+                    </div>
+                    <div class="season">
+                        <h4><i class="fas fa-leaf"></i> 暮春 (第5-8周)</h4>
+                        <p>适合种植巨型捕蝇草、夏阳花、尖叫捕虫草等春季作物。</p>
+                    </div>
+                    <div class="season">
+                        <h4><i class="fas fa-leaf"></i> 暮夏 (第9-12周)</h4>
+                        <p>适合种植各种夏季作物，湛蓝百合、氮菇在此期间生长。</p>
+                    </div>
+                    <div class="season">
+                        <h4><i class="fas fa-leaf"></i> 月落季 (第13-16周)</h4>
+                        <p>游戏最后阶段，夏阳花和血蔷薇在此期间开花，价值最高。</p>
+                    </div>
+                </div>
+                <div>
+                    <h3><i class="fas fa-bolt"></i> 特殊事件</h3>
+                    <div class="season">
+                        <h4><i class="fas fa-cloud-meatball"></i> 【冰雹风暴】[暮秋]</h4>
+                        <p>掷一枚硬币:若正面朝上且地块为空，无效果;若反面朝上且地块已满，划掉任意1个地块(该地块被摧毁)。</p>
+                    </div>
+                    <div class="season">
+                        <h4><i class="fas fa-feather-alt"></i> 【繁花绽放】[暮春]</h4>
+                        <p>将此地块的作物复制到另一地块。若当前地块已满，可放置到相邻(上下左右)的地块中。</p>
+                    </div>
+                    <div class="season">
+                        <h4><i class="fas fa-bug"></i> 【入侵生物】[暮夏]</h4>
+                        <p>在空地块中放入1份数值为1的肥料。若地块已满，划掉1株作物(该作物被摧毁)。</p>
+                    </div>
+                    <div class="season">
+                        <h4><i class="fas fa-wind"></i> 【凋零坠落】[月落季]</h4>
+                        <p>在空地块中放入1份数值为6的肥料。若地块已满，划掉1份肥料(该肥料被摧毁)。</p>
+                    </div>
+                    
+                    <h3><i class="fas fa-seedling"></i> 特殊作物</h3>
+                    <div class="crops-grid">
+                        <div class="crop-card">
+                            <h4><i class="fas fa-pagelines"></i> 巨型捕蝇草</h4>
+                            <p>季节：暮春→暮夏</p>
+                            <p>特性：可阻止攻击，并施肥</p>
+                        </div>
+                        <div class="crop-card">
+                            <h4><i class="fas fa-sun"></i> 夏阳花</h4>
+                            <p>季节：月落季→暮春</p>
+                            <p>特性：月落季开花，价值高</p>
+                        </div>
+                        <div class="crop-card">
+                            <h4><i class="fas fa-rose"></i> 血蔷薇</h4>
+                            <p>季节：暮秋→暮夏</p>
+                            <p>特性：废弃地块中价值更高</p>
+                        </div>
+                        <div class="crop-card">
+                            <h4><i class="fas fa-spa"></i> 湛蓝百合</h4>
+                            <p>季节：暮夏→暮秋</p>
+                            <p>特性：暮春开花，价值极高</p>
+                        </div>
+                        <div class="crop-card">
+                            <h4><i class="fas fa-leaf"></i> 龟背竹叶</h4>
+                            <p>季节：暮秋→暮春</p>
+                            <p>特性：提供额外保护</p>
+                        </div>
+                        <div class="crop-card">
+                            <h4><i class="fas fa-bug"></i> 尖叫捕虫草</h4>
+                            <p>季节：暮春→暮夏</p>
+                            <p>特性：吸引并捕获昆虫</p>
+                        </div>
+                        <div class="crop-card">
+                            <h4><i class="fas fa-mushroom"></i> 氮菇</h4>
+                            <p>季节：暮夏→月落季</p>
+                            <p>特性：自然产生肥料</p>
+                        </div>
+                        <div class="crop-card">
+                            <h4><i class="fas fa-tint"></i> 甘露</h4>
+                            <p>季节：全年</p>
+                            <p>特性：加速作物生长</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="simulator">
+            <h2><i class="fas fa-gamepad"></i> 游戏模拟器</h2>
+            <div class="game-simulator">
+                <div>
+                    <div class="regions-container" id="regions-container">
+                        <!-- 9个区域将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="control-panel">
+                    <div class="season-indicator">
+                        <div>当前季节: <span id="current-season" class="season-name">暮秋</span></div>
+                        <div>当前周数: 第 <span id="current-week">1</span> 周</div>
+                    </div>
+                    
+                    <div class="game-stats">
+                        <div class="stat-card">
+                            <div><i class="fas fa-coins"></i> 金币</div>
+                            <div id="gold-count" class="stat-value">50</div>
+                        </div>
+                        <div class="stat-card">
+                            <div><i class="fas fa-vial"></i> 可用肥料</div>
+                            <div id="fertilizer-count" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div><i class="fas fa-chart-line"></i> 地块价值</div>
+                            <div id="plot-value" class="stat-value">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="crop-shop">
+                        <div class="crop-option" data-crop="giant-flytrap"><i class="fas fa-pagelines"></i> 巨型捕蝇草 (15金)</div>
+                        <div class="crop-option" data-crop="summer-sunflower"><i class="fas fa-sun"></i> 夏阳花 (10金)</div>
+                        <div class="crop-option" data-crop="blood-rose"><i class="fas fa-rose"></i> 血蔷薇 (12金)</div>
+                        <div class="crop-option" data-crop="blue-lily"><i class="fas fa-spa"></i> 湛蓝百合 (25金)</div>
+                        <div class="crop-option" data-crop="tortoise-bamboo"><i class="fas fa-leaf"></i> 龟背竹叶 (8金)</div>
+                        <div class="crop-option" data-crop="screaming-flytrap"><i class="fas fa-bug"></i> 尖叫捕虫草 (18金)</div>
+                        <div class="crop-option" data-crop="nitrogen-mushroom"><i class="fas fa-mushroom"></i> 氮菇 (12金)</div>
+                        <div class="crop-option" data-crop="nectar"><i class="fas fa-tint"></i> 甘露 (20金)</div>
+                    </div>
+                    
+                    <div class="game-controls">
+                        <button id="plant-btn"><i class="fas fa-seedling"></i> 种植选中作物</button>
+                        <button id="harvest-btn"><i class="fas fa-hand-holding-usd"></i> 收获作物</button>
+                        <button id="next-week-btn"><i class="fas fa-forward"></i> 进入下一周</button>
+                        <button id="use-fertilizer-btn"><i class="fas fa-vial"></i> 使用肥料</button>
+                        <button id="convert-dice-btn"><i class="fas fa-dice"></i> 骰子转肥料</button>
+                        <button id="reset-game-btn"><i class="fas fa-redo"></i> 重新开始游戏</button>
+                    </div>
+                    
+                    <div>
+                        <h3><i class="fas fa-clipboard-list"></i> 事件日志</h3>
+                        <div class="events-log" id="events-log">
+                            <div class="event-entry">游戏开始！你拥有50金币起始资金。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>丰收之日 - 奇幻花园模拟游戏 &copy; 2023</p>
+        <p>游戏设计: Garlickatsu | 网页实现: 游戏模拟器</p>
+    </footer>
+
+    <script>
+        // 游戏状态
+        const gameState = {
+            gold: 50,
+            week: 1,
+            season: '暮秋',
+            selectedPlot: null,
+            selectedCrop: null,
+            fertilizer: 0,
+            regions: [],
+            events: [],
+            gameOver: false,
+            diceRolled: false,
+            diceValues: [],
+            fertilizerPlacedThisWeek: {} // 记录每周每区域是否已放置肥料
+        };
+
+        // 作物数据
+        const crops = {
+            'giant-flytrap': {
+                name: '巨型捕蝇草',
+                cost: 15,
+                season: ['暮春', '暮夏'],
+                value: 30,
+                special: '当此区域遭受任何攻击时，可收获此作物来阻止该次攻击。同时，用数值为3的肥料填满此区域的所有空地块。'
+            },
+            'summer-sunflower': {
+                name: '夏阳花',
+                cost: 10,
+                season: ['月落季', '暮春'],
+                value: 20,
+                special: '纯粹的观赏花卉，仅在月落季开花。非花期时售价极低，务必妥善保存!'
+            },
+            'blood-rose': {
+                name: '血蔷薇',
+                cost: 12,
+                season: ['暮秋', '暮夏'],
+                value: 25,
+                special: '纯粹的观赏花卉，仅在月落季开花。若在已划掉的地块(废弃地块)中收获，其售价会提升。'
+            },
+            'blue-lily': {
+                name: '湛蓝百合',
+                cost: 25,
+                season: ['暮夏', '暮秋'],
+                value: 50,
+                special: '极其稀有的花卉，仅在暮春开花。由于对地块价值有极高的特定要求，它的售价非常高昂。若在暮春出售:当地块价值超过35时，收获时额外获得50金币。'
+            },
+            'tortoise-bamboo': {
+                name: '龟背竹叶',
+                cost: 8,
+                season: ['暮秋', '暮春'],
+                value: 15,
+                special: '提供额外保护，当此区域遭受任何攻击时，可保护相邻地块不受影响。'
+            },
+            'screaming-flytrap': {
+                name: '尖叫捕虫草',
+                cost: 18,
+                season: ['暮春', '暮夏'],
+                value: 35,
+                special: '吸引并捕获昆虫，每周自动产生1点肥料值。'
+            },
+            'nitrogen-mushroom': {
+                name: '氮菇',
+                cost: 12,
+                season: ['暮夏', '月落季'],
+                value: 20,
+                special: '自然产生肥料，每周为相邻地块增加1点肥料值。'
+            },
+            'nectar': {
+                name: '甘露',
+                cost: 20,
+                season: ['暮秋', '暮春', '暮夏', '月落季'],
+                value: 30,
+                special: '加速作物生长，使相邻作物的价值提升50%。'
+            }
+        };
+
+        // 季节数据
+        const seasons = [
+            { name: '暮秋', weeks: 4 },
+            { name: '暮春', weeks: 4 },
+            { name: '暮夏', weeks: 4 },
+            { name: '月落季', weeks: 4 }
+        ];
+
+        // 区域事件配对
+        const regionEvents = {
+            1: { season: '暮秋', pair: [1, 1] },
+            2: { season: '暮秋', pair: [2, 2] },
+            3: { season: '暮秋', pair: [3, 3] },
+            4: { season: '暮春', pair: [4, 4] },
+            5: { season: '暮春', pair: [5, 5] },
+            6: { season: '暮春', pair: [6, 6] },
+            7: { season: '暮夏', pair: [1, 2] },
+            8: { season: '暮夏', pair: [3, 4] },
+            9: { season: '月落季', pair: [5, 6] }
+        };
+
+        // 初始化游戏
+        function initGame() {
+            // 重置游戏状态
+            gameState.gold = 50;
+            gameState.week = 1;
+            gameState.season = '暮秋';
+            gameState.selectedPlot = null;
+            gameState.selectedCrop = null;
+            gameState.fertilizer = 0;
+            gameState.events = [];
+            gameState.gameOver = false;
+            gameState.diceRolled = false;
+            gameState.diceValues = [];
+            gameState.fertilizerPlacedThisWeek = {};
+            
+            // 初始化区域和地块
+            gameState.regions = [];
+            const regionsContainer = document.getElementById('regions-container');
+            regionsContainer.innerHTML = '';
+            
+            for (let regionId = 1; regionId <= 9; regionId++) {
+                const region = {
+                    id: regionId,
+                    plots: []
+                };
+                
+                // 创建区域DOM元素
+                const regionElement = document.createElement('div');
+                regionElement.className = 'region';
+                regionElement.innerHTML = `<h3>区域 ${regionId}</h3>`;
+                
+                const gameBoard = document.createElement('div');
+                gameBoard.className = 'game-board';
+                gameBoard.id = `region-${regionId}`;
+                
+                // 初始化地块
+                for (let plotId = 0; plotId < 9; plotId++) {
+                    region.plots.push({
+                        id: plotId,
+                        crop: null,
+                        fertilizer: 0,
+                        destroyed: false
+                    });
+                    
+                    const plotElement = document.createElement('div');
+                    plotElement.className = 'plot';
+                    plotElement.dataset.region = regionId;
+                    plotElement.dataset.plot = plotId;
+                    plotElement.textContent = plotId + 1;
+                    plotElement.addEventListener('click', () => selectPlot(regionId, plotId));
+                    gameBoard.appendChild(plotElement);
+                }
+                
+                regionElement.appendChild(gameBoard);
+                regionsContainer.appendChild(regionElement);
+                gameState.regions.push(region);
+            }
+            
+            // 更新UI
+            updateUI();
+            addEvent('游戏开始！你拥有50金币起始资金。');
+        }
+
+        // 选择地块
+        function selectPlot(regionId, plotId) {
+            if (gameState.gameOver) return;
+            
+            // 取消之前的选择
+            if (gameState.selectedPlot !== null) {
+                const [prevRegion, prevPlot] = gameState.selectedPlot;
+                document.querySelector(`.plot[data-region="${prevRegion}"][data-plot="${prevPlot}"]`).classList.remove('selected');
+            }
+            
+            gameState.selectedPlot = [regionId, plotId];
+            document.querySelector(`.plot[data-region="${regionId}"][data-plot="${plotId}"]`).classList.add('selected');
+            
+            // 显示地块信息
+            const plot = gameState.regions[regionId-1].plots[plotId];
+            let info = `区域${regionId} 地块${plotId + 1}: `;
+            
+            if (plot.destroyed) {
+                info += '已摧毁';
+            } else if (plot.crop) {
+                info += `种植了${plot.crop.name}`;
+                if (plot.fertilizer > 0) {
+                    info += ` (肥料: ${plot.fertilizer})`;
+                }
+            } else {
+                info += '空地';
+                if (plot.fertilizer > 0) {
+                    info += ` (肥料: ${plot.fertilizer})`;
+                }
+            }
+            
+            addEvent(info);
+        }
+
+        // 选择作物
+        document.querySelectorAll('.crop-option').forEach(option => {
+            option.addEventListener('click', function() {
+                if (gameState.gameOver) return;
+                
+                document.querySelectorAll('.crop-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                this.classList.add('selected');
+                gameState.selectedCrop = this.dataset.crop;
+                
+                addEvent(`选择了${crops[gameState.selectedCrop].name}`);
+            });
+        });
+
+        // 种植作物
+        document.getElementById('plant-btn').addEventListener('click', function() {
+            if (gameState.gameOver) return;
+            
+            if (gameState.selectedPlot === null) {
+                addEvent('请先选择一个地块！');
+                return;
+            }
+            
+            if (gameState.selectedCrop === null) {
+                addEvent('请先选择一种作物！');
+                return;
+            }
+            
+            const [regionId, plotId] = gameState.selectedPlot;
+            const region = gameState.regions[regionId-1];
+            const plot = region.plots[plotId];
+            const crop = crops[gameState.selectedCrop];
+            
+            if (plot.destroyed) {
+                addEvent('这个地块已被摧毁，无法种植！');
+                return;
+            }
+            
+            if (plot.crop !== null) {
+                addEvent('这个地块已经有作物了！');
+                return;
+            }
+            
+            if (gameState.gold < crop.cost) {
+                addEvent('金币不足，无法购买这种作物！');
+                return;
+            }
+            
+            // 检查季节是否合适
+            if (!crop.season.includes(gameState.season)) {
+                addEvent(`警告：${crop.name}不适合在${gameState.season}种植！`);
+            }
+            
+            // 种植作物
+            plot.crop = { ...crop, id: gameState.selectedCrop };
+            gameState.gold -= crop.cost;
+            
+            // 更新地块显示
+            const plotElement = document.querySelector(`.plot[data-region="${regionId}"][data-plot="${plotId}"]`);
+            plotElement.textContent = crop.name.substring(0, 3);
+            plotElement.classList.add('occupied');
+            
+            addEvent(`在区域${regionId}地块${plotId + 1}种植了${crop.name}，花费${crop.cost}金币`);
+            
+            // 重置选择
+            gameState.selectedCrop = null;
+            document.querySelectorAll('.crop-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            updateUI();
+        });
+
+        // 收获作物
+        document.getElementById('harvest-btn').addEventListener('click', function() {
+            if (gameState.gameOver) return;
+            
+            if (gameState.selectedPlot === null) {
+                addEvent('请先选择一个地块！');
+                return;
+            }
+            
+            const [regionId, plotId] = gameState.selectedPlot;
+            const plot = gameState.regions[regionId-1].plots[plotId];
+            
+            if (plot.destroyed) {
+                addEvent('这个地块已被摧毁，无法收获！');
+                return;
+            }
+            
+            if (plot.crop === null) {
+                addEvent('这个地块没有作物！');
+                return;
+            }
+            
+            // 计算收获价值
+            let value = plot.crop.value;
+            
+            // 特殊效果
+            if (plot.crop.id === 'blood-rose' && plot.destroyed) {
+                value *= 1.5; // 在废弃地块中价值提升
+                addEvent('血蔷薇在废弃地块中价值提升！');
+            }
+            
+            if (plot.crop.id === 'blue-lily' && gameState.season === '暮春') {
+                // 计算区域价值
+                const regionValue = calculateRegionValue(regionId);
+                if (regionValue > 35) {
+                    value += 50;
+                    addEvent('湛蓝百合在暮春开花，区域价值超过35，额外获得50金币！');
+                }
+            }
+            
+            if (plot.crop.id === 'summer-sunflower' && gameState.season !== '月落季') {
+                value = 5; // 非花期价值极低
+                addEvent('夏阳花不在花期，价值极低！');
+            }
+            
+            // 添加肥料加成
+            value += plot.fertilizer;
+            
+            // 收获
+            gameState.gold += value;
+            plot.crop = null;
+            plot.fertilizer = 0;
+            
+            // 更新地块显示
+            const plotElement = document.querySelector(`.plot[data-region="${regionId}"][data-plot="${plotId}"]`);
+            plotElement.textContent = plotId + 1;
+            plotElement.classList.remove('occupied');
+            
+            addEvent(`收获作物获得${value}金币`);
+            
+            updateUI();
+        });
+
+        // 使用肥料
+        document.getElementById('use-fertilizer-btn').addEventListener('click', function() {
+            if (gameState.gameOver) return;
+            
+            if (gameState.selectedPlot === null) {
+                addEvent('请先选择一个地块！');
+                return;
+            }
+            
+            if (gameState.fertilizer <= 0) {
+                addEvent('没有可用的肥料！');
+                return;
+            }
+            
+            const [regionId, plotId] = gameState.selectedPlot;
+            const plot = gameState.regions[regionId-1].plots[plotId];
+            
+            if (plot.destroyed) {
+                addEvent('这个地块已被摧毁，无法施肥！');
+                return;
+            }
+            
+            if (plot.crop === null) {
+                addEvent('空地无法施肥！');
+                return;
+            }
+            
+            // 使用肥料
+            plot.fertilizer += 1;
+            gameState.fertilizer -= 1;
+            
+            addEvent(`对区域${regionId}地块${plotId + 1}使用肥料，当前肥料值: ${plot.fertilizer}`);
+            
+            updateUI();
+        });
+
+        // 骰子转肥料
+        document.getElementById('convert-dice-btn').addEventListener('click', function() {
+            if (gameState.gameOver) return;
+            
+            if (!gameState.diceRolled) {
+                addEvent('请先进入下一周，投掷骰子！');
+                return;
+            }
+            
+            if (gameState.selectedPlot === null) {
+                addEvent('请先选择一个地块！');
+                return;
+            }
+            
+            const [regionId, plotId] = gameState.selectedPlot;
+            const plot = gameState.regions[regionId-1].plots[plotId];
+            
+            if (plot.destroyed) {
+                addEvent('这个地块已被摧毁，无法放置肥料！');
+                return;
+            }
+            
+            if (plot.crop !== null) {
+                addEvent('这个地块已经有作物了，无法放置肥料！');
+                return;
+            }
+            
+            // 检查是否已在该区域放置过肥料
+            if (gameState.fertilizerPlacedThisWeek[regionId]) {
+                addEvent(`本周已在区域${regionId}放置过肥料，每区域每周只能放置1份肥料。`);
+                return;
+            }
+            
+            // 使用骰子点数作为肥料值
+            const diceValue = gameState.diceValues[0]; // 使用第一个骰子的值
+            const fertilizerValue = Math.max(1, diceValue); // 确保肥料值不低于1
+            
+            plot.fertilizer += fertilizerValue;
+            gameState.fertilizerPlacedThisWeek[regionId] = true;
+            
+            addEvent(`将骰子点数${diceValue}转化为肥料，在区域${regionId}地块${plotId + 1}放置了数值为${fertilizerValue}的肥料`);
+            
+            updateUI();
+        });
+
+        // 进入下一周
+        document.getElementById('next-week-btn').addEventListener('click', function() {
+            if (gameState.gameOver) return;
+            
+            // 增加周数
+            gameState.week += 1;
+            
+            // 检查季节是否改变
+            let seasonIndex = seasons.findIndex(s => s.name === gameState.season);
+            if (gameState.week > seasons[seasonIndex].weeks) {
+                // 进入下一季节
+                seasonIndex = (seasonIndex + 1) % seasons.length;
+                gameState.season = seasons[seasonIndex].name;
+                gameState.week = 1;
+                
+                addEvent(`季节更替，现在是${gameState.season}第1周`);
+            } else {
+                addEvent(`进入第${gameState.week}周`);
+            }
+            
+            // 重置肥料放置记录
+            gameState.fertilizerPlacedThisWeek = {};
+            
+            // 投掷骰子
+            gameState.diceValues = [
+                Math.floor(Math.random() * 6) + 1,
+                Math.floor(Math.random() * 6) + 1,
+                Math.floor(Math.random() * 6) + 1,
+                Math.floor(Math.random() * 6) + 1
+            ];
+            gameState.diceRolled = true;
+            
+            addEvent(`投掷骰子: ${gameState.diceValues.join(', ')}`);
+            
+            // 触发随机事件
+            triggerRandomEvent();
+            
+            // 检查游戏是否结束
+            if (gameState.season === '月落季' && gameState.week === 4) {
+                // 游戏结束
+                gameState.gameOver = true;
+                
+                if (gameState.gold >= 100) {
+                    addEvent(`游戏结束！你获得了${gameState.gold}金币，达成了基本目标！`);
+                    if (gameState.gold >= 200) {
+                        addEvent(`恭喜！你获得了${gameState.gold}金币，达成了高级目标！`);
+                    }
+                } else {
+                    addEvent(`游戏结束！你只获得了${gameState.gold}金币，未能达成目标。`);
+                }
+            }
+            
+            updateUI();
+        });
+
+        // 触发随机事件
+        function triggerRandomEvent() {
+            // 检查是否有成对的骰子
+            const counts = {};
+            gameState.diceValues.forEach(die => {
+                counts[die] = (counts[die] || 0) + 1;
+            });
+            
+            const pairs = Object.keys(counts).filter(key => counts[key] >= 2);
+            
+            if (pairs.length > 0) {
+                // 检查是否有匹配的区域
+                for (let regionId = 1; regionId <= 9; regionId++) {
+                    const regionEvent = regionEvents[regionId];
+                    if (regionEvent.season === gameState.season && 
+                        pairs.includes(regionEvent.pair[0].toString()) && 
+                        pairs.includes(regionEvent.pair[1].toString())) {
+                        
+                        applyEventEffect(regionId);
+                        return;
+                    }
+                }
+                
+                addEvent('骰子成对，但没有匹配当前季节的区域事件。');
+            } else {
+                addEvent('骰子没有成对，本周无事件发生。');
+            }
+        }
+
+        // 应用事件效果
+        function applyEventEffect(regionId) {
+            const eventName = getEventNameBySeason(gameState.season);
+            addEvent(`在区域${regionId}触发事件: 【${eventName}】`);
+            
+            switch (eventName) {
+                case '冰雹风暴':
+                    // 在目标区域随机选择一个地块
+                    const region = gameState.regions[regionId-1];
+                    const plotIndex = Math.floor(Math.random() * region.plots.length);
+                    const plot = region.plots[plotIndex];
+                    
+                    // 模拟掷硬币
+                    const coin = Math.random() < 0.5 ? '正面' : '反面';
+                    addEvent(`掷硬币: ${coin}`);
+                    
+                    if (coin === '正面' && plot.crop === null) {
+                        addEvent('正面朝上且地块为空，无效果。');
+                    } else if (coin === '反面' && plot.crop !== null) {
+                        plot.destroyed = true;
+                        const plotElement = document.querySelector(`.plot[data-region="${regionId}"][data-plot="${plotIndex}"]`);
+                        plotElement.classList.add('destroyed');
+                        plotElement.textContent = 'X';
+                        addEvent(`反面朝上且地块已满，区域${regionId}地块${plotIndex + 1}被摧毁。`);
+                    } else {
+                        addEvent('事件条件不满足，无效果。');
+                    }
+                    break;
+                    
+                case '繁花绽放':
+                    // 在目标区域寻找一个有作物的地块
+                    let found = false;
+                    for (let regionId = 1; regionId <= 9 && !found; regionId++) {
+                        const region = gameState.regions[regionId-1];
+                        const occupiedPlots = region.plots.filter((p, i) => p.crop !== null && !p.destroyed);
+                        if (occupiedPlots.length > 0) {
+                            const sourcePlot = occupiedPlots[Math.floor(Math.random() * occupiedPlots.length)];
+                            const sourceIndex = region.plots.indexOf(sourcePlot);
+                            
+                            // 寻找相邻的空地块
+                            const adjacentPlots = getAdjacentPlots(regionId, sourceIndex).filter(i => 
+                                region.plots[i].crop === null && !region.plots[i].destroyed
+                            );
+                            
+                            if (adjacentPlots.length > 0) {
+                                const targetIndex = region.plots.indexOf(adjacentPlots[Math.floor(Math.random() * adjacentPlots.length)]);
+                                region.plots[targetIndex].crop = { ...sourcePlot.crop };
+                                
+                                const plotElement = document.querySelector(`.plot[data-region="${regionId}"][data-plot="${targetIndex}"]`);
+                                plotElement.textContent = sourcePlot.crop.name.substring(0, 3);
+                                plotElement.classList.add('occupied');
+                                
+                                addEvent(`区域${regionId}地块${sourceIndex + 1}的作物繁花绽放，复制到地块${targetIndex + 1}`);
+                                found = true;
+                            }
+                        }
+                    }
+                    if (!found) {
+                        addEvent('没有空地块可供繁花绽放。');
+                    }
+                    break;
+                    
+                case '入侵生物':
+                    // 在目标区域寻找空地块
+                    const emptyPlots = region.plots.filter((p, i) => p.crop === null && !p.destroyed);
+                    if (emptyPlots.length > 0) {
+                        const plotIndex = region.plots.indexOf(emptyPlots[Math.floor(Math.random() * emptyPlots.length)]);
+                        region.plots[plotIndex].fertilizer += 1;
+                        addEvent(`在区域${regionId}地块${plotIndex + 1}放入数值为1的肥料`);
+                    } else {
+                        // 所有地块都已满，摧毁一株作物
+                        const occupiedPlots = region.plots.filter((p, i) => p.crop !== null && !p.destroyed);
+                        if (occupiedPlots.length > 0) {
+                            const plotIndex = region.plots.indexOf(occupiedPlots[Math.floor(Math.random() * occupiedPlots.length)]);
+                            region.plots[plotIndex].crop = null;
+                            region.plots[plotIndex].fertilizer = 0;
+                            
+                            const plotElement = document.querySelector(`.plot[data-region="${regionId}"][data-plot="${plotIndex}"]`);
+                            plotElement.textContent = plotIndex + 1;
+                            plotElement.classList.remove('occupied');
+                            
+                            addEvent(`区域${regionId}所有地块已满，地块${plotIndex + 1}的作物被摧毁。`);
+                        }
+                    }
+                    break;
+                    
+                case '凋零坠落':
+                    // 在目标区域寻找空地块
+                    const emptyPlots2 = region.plots.filter((p, i) => p.crop === null && !p.destroyed);
+                    if (emptyPlots2.length > 0) {
+                        const plotIndex = region.plots.indexOf(emptyPlots2[Math.floor(Math.random() * emptyPlots2.length)]);
+                        region.plots[plotIndex].fertilizer += 6;
+                        addEvent(`在区域${regionId}地块${plotIndex + 1}放入数值为6的肥料`);
+                    } else {
+                        // 所有地块都已满，摧毁一份肥料
+                        const fertilizedPlots = region.plots.filter((p, i) => p.fertilizer > 0);
+                        if (fertilizedPlots.length > 0) {
+                            const plotIndex = region.plots.indexOf(fertilizedPlots[Math.floor(Math.random() * fertilizedPlots.length)]);
+                            region.plots[plotIndex].fertilizer = 0;
+                            addEvent(`区域${regionId}所有地块已满，地块${plotIndex + 1}的肥料被摧毁。`);
+                        }
+                    }
+                    break;
+            }
+            
+            updateUI();
+        }
+
+        // 根据季节获取事件名称
+        function getEventNameBySeason(season) {
+            switch(season) {
+                case '暮秋': return '冰雹风暴';
+                case '暮春': return '繁花绽放';
+                case '暮夏': return '入侵生物';
+                case '月落季': return '凋零坠落';
+                default: return '未知事件';
+            }
+        }
+
+        // 获取相邻地块索引（在同一个区域内）
+        function getAdjacentPlots(regionId, plotIndex) {
+            const adjacent = [];
+            const row = Math.floor(plotIndex / 3);
+            const col = plotIndex % 3;
+            
+            // 上
+            if (row > 0) adjacent.push(plotIndex - 3);
+            // 下
+            if (row < 2) adjacent.push(plotIndex + 3);
+            // 左
+            if (col > 0) adjacent.push(plotIndex - 1);
+            // 右
+            if (col < 2) adjacent.push(plotIndex + 1);
+            
+            return adjacent;
+        }
+
+        // 计算区域价值
+        function calculateRegionValue(regionId) {
+            const region = gameState.regions[regionId-1];
+            return region.plots.reduce((total, plot) => {
+                if (plot.crop && !plot.destroyed) {
+                    return total + plot.crop.value + plot.fertilizer;
+                }
+                return total;
+            }, 0);
+        }
+
+        // 计算总地块价值
+        function calculatePlotValue() {
+            let total = 0;
+            for (let regionId = 1; regionId <= 9; regionId++) {
+                total += calculateRegionValue(regionId);
+            }
+            return total;
+        }
+
+        // 添加事件到日志
+        function addEvent(message) {
+            const eventsLog = document.getElementById('events-log');
+            const eventEntry = document.createElement('div');
+            eventEntry.className = 'event-entry';
+            eventEntry.textContent = `第${gameState.week}周: ${message}`;
+            eventsLog.appendChild(eventEntry);
+            eventsLog.scrollTop = eventsLog.scrollHeight;
+        }
+
+        // 更新UI
+        function updateUI() {
+            document.getElementById('gold-count').textContent = gameState.gold;
+            document.getElementById('fertilizer-count').textContent = gameState.fertilizer;
+            document.getElementById('plot-value').textContent = calculatePlotValue();
+            document.getElementById('current-season').textContent = gameState.season;
+            document.getElementById('current-week').textContent = gameState.week;
+            
+            // 更新地块显示
+            for (let regionId = 1; regionId <= 9; regionId++) {
+                const region = gameState.regions[regionId-1];
+                region.plots.forEach((plot, plotIndex) => {
+                        const plotElement = document.querySelector(`.plot[data-region="${regionId}"][data-plot="${plotIndex}"]`);
+                        
+                        // 重置样式
+                        plotElement.className = 'plot';
+                        if (plot.destroyed) {
+                            plotElement.classList.add('destroyed');
+                            plotElement.textContent = 'X';
+                        } else if (plot.crop) {
+                            plotElement.classList.add('occupied');
+                            plotElement.textContent = plot.crop.name.substring(0, 3);
+                        } else {
+                            plotElement.textContent = plotIndex + 1;
+                        }
+                        
+                        if (plot.fertilizer > 0) {
+                            plotElement.classList.add('fertilized');
+                        }
+                        
+                        if (gameState.selectedPlot && 
+                            gameState.selectedPlot[0] === regionId && 
+                            gameState.selectedPlot[1] === plotIndex) {
+                            plotElement.classList.add('selected');
+                        }
+                    });
+            }
+            
+            // 更新按钮状态
+            document.getElementById('next-week-btn').disabled = gameState.gameOver;
+            document.getElementById('convert-dice-btn').disabled = !gameState.diceRolled;
+        }
+
+        // 重新开始游戏
+        document.getElementById('reset-game-btn').addEventListener('click', initGame);
+
+        // 初始化游戏
+        window.addEventListener('DOMContentLoaded', initGame);
+    </script>
+</body>
+</html>
